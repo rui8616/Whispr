@@ -1,50 +1,36 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Whispr Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 离线优先 (Offline-First)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+所有语音识别处理 MUST 在本地完成，不得将音频数据发送到任何远程服务器。网络仅用于首次模型下载。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. 隐私保护 (Privacy by Design)
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+音频数据 MUST 在每次语音会话结束后立即从内存中丢弃，不得写入磁盘。应用不得收集、存储或传输任何用户语音数据。剪贴板写入 MUST 使用 TransientType 标记并在注入后恢复原始内容。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. 极简设计 (Minimalism)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+应用 MUST 保持极简——菜单栏常驻、不占 Dock、设置项不超过必要范围（当前：快捷键 + 开机自启）。新功能需证明其必要性，避免功能膨胀。
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. 非侵入性 (Non-Intrusive)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+应用 MUST 不干扰用户当前工作流——浮动窗口不得抢夺焦点，快捷键不得与系统/常用应用冲突，后台资源占用 MUST 保持最低（空闲 CPU < 1%）。
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. 单一职责 (Single Responsibility)
+
+应用只做一件事：将语音转为文字并注入光标位置。不做翻译、摘要、AI 对话等衍生功能。
+
+## Quality Gates
+
+- 所有 Services 层代码 MUST 有对应单元测试
+- 状态机转换 MUST 覆盖所有路径（含 failed 路径）
+- 每个用户故事完成后 MUST 通过对应检查点验证
+- 发布前 MUST 通过 SC-001 至 SC-007 全部成功标准验证
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Constitution 优先级高于所有其他实践文档。修改 constitution 需在独立的更新流程中进行，不得在功能实现过程中隐式变更。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-07 | **Last Amended**: 2026-03-07

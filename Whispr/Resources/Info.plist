@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Whispr 需要使用麦克风来采集您的语音并转录为文字。</string>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>Whispr 需要辅助功能权限来将转录的文字输入到其他应用。</string>
+</dict>
+</plist>
